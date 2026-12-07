@@ -12,7 +12,7 @@
 
 A GNOME popup assistant for quick questions. Open it with Super+Space, type or dictate a question, and dismiss it when you are done. Answers stream from OpenRouter, or directly from OpenAI, Anthropic, Ollama or another OpenAI-compatible API you add in Preferences. Conversations stay in a local SQLite database, and voice transcription supports local Qwen3-ASR, Parakeet, Cohere Transcribe, or a separately installed whisper.cpp server.
 
-Built with Go, Wails v3.0.0-beta.34, and Svelte 5.
+Built with Go, Wails v3.2.0-nightly.20261101, and Svelte 5.
 
 For a complete setup, see [Installation and local voice models](INSTALLATION.md). It covers app dependencies, model downloads, Voice Preferences, installed runtimes, and troubleshooting.
 
@@ -50,10 +50,12 @@ Bootstrap installs the Wails CLI version pinned in `go.mod` when needed, generat
 
 After pulling dependency updates, check that Node meets the requirement above and rerun bootstrap before `wails3 dev`. This updates an older Wails CLI to match the project. Go also excludes `build/` from its package scans so the native speech helper's downloaded modules are not treated as application source.
 
+Keep the Wails Go module and `@wailsio/runtime` at the same exact version. When updating either dependency, update both and regenerate `frontend/package-lock.json`. Dependabot updates Go and npm separately, so its Wails updates need the matching dependency change before CI can pass.
+
 If you prefer to install the pinned CLI yourself, run it before bootstrap:
 
 ```bash
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0-beta.34
+go install github.com/wailsapp/wails/v3/cmd/wails3@v3.2.0-nightly.20261101
 export PATH="$(go env GOPATH)/bin:$PATH"
 
 ./scripts/bootstrap.sh
