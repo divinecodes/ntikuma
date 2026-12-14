@@ -7,7 +7,7 @@ ignore ./build
 
 require (
 	github.com/godbus/dbus/v5 v5.2.4
-	github.com/wailsapp/wails/v3 v3.2.0-nightly.20261101
+	github.com/wailsapp/wails/v3 v3.2.0-nightly.20261205
 	github.com/zalando/go-keyring v0.2.8
 	modernc.org/sqlite v1.61.1
 )
